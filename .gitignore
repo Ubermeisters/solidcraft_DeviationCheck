@@ -1,0 +1,20 @@
+bin/
+obj/
+build/
+*.user
+# scans and CAD models never belong here
+*.3dm
+*.stl
+*.stp
+*.step
+*.ply
+*.obj
+# the built plugin is attached to releases
+*.wasm
+*.zip
+__pycache__/
+# local working files
+/NOTES.md
+/helper/
+/core/
+/plugin-src/drive.py

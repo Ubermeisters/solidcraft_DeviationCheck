@@ -1,0 +1,1065 @@
+{
+ "id": "deviation-check",
+ "name": "Surface Deviation Check",
+ "version": "1.0.0",
+ "description": "Colors a scan or a model by how far the two are apart, with adjustable ranges and colors.",
+ "min_host_version": "0.70.0",
+ "updates": {
+  "github": "Ubermeisters/solidcraft_DeviationCheck"
+ },
+ "capabilities": [
+  "commands@0.2",
+  "folders@0.1",
+  "forms@0.1",
+  "ui@0.1",
+  "user-storage@0.1",
+  "dialog@0.1"
+ ],
+ "$defs": {
+  "color": {
+   "type": "string",
+   "oneOf": [
+    {
+     "const": "#F0555F",
+     "title": "Red",
+     "x-solidcraft-swatch": "swatches/f0555f.png"
+    },
+    {
+     "const": "#55C864",
+     "title": "Green",
+     "x-solidcraft-swatch": "swatches/55c864.png"
+    },
+    {
+     "const": "#5082F5",
+     "title": "Blue",
+     "x-solidcraft-swatch": "swatches/5082f5.png"
+    },
+    {
+     "const": "#731932",
+     "title": "Dark red",
+     "x-solidcraft-swatch": "swatches/731932.png"
+    },
+    {
+     "const": "#1C2073",
+     "title": "Navy",
+     "x-solidcraft-swatch": "swatches/1c2073.png"
+    },
+    {
+     "const": "#FF00AA",
+     "title": "Magenta",
+     "x-solidcraft-swatch": "swatches/ff00aa.png"
+    },
+    {
+     "const": "#E53935",
+     "title": "Strong red",
+     "x-solidcraft-swatch": "swatches/e53935.png"
+    },
+    {
+     "const": "#FB8C00",
+     "title": "Strong orange",
+     "x-solidcraft-swatch": "swatches/fb8c00.png"
+    },
+    {
+     "const": "#FDD835",
+     "title": "Strong yellow",
+     "x-solidcraft-swatch": "swatches/fdd835.png"
+    },
+    {
+     "const": "#9CCC3C",
+     "title": "Strong lime",
+     "x-solidcraft-swatch": "swatches/9ccc3c.png"
+    },
+    {
+     "const": "#2E9E44",
+     "title": "Strong green",
+     "x-solidcraft-swatch": "swatches/2e9e44.png"
+    },
+    {
+     "const": "#00A99D",
+     "title": "Strong teal",
+     "x-solidcraft-swatch": "swatches/00a99d.png"
+    },
+    {
+     "const": "#22BFE6",
+     "title": "Strong cyan",
+     "x-solidcraft-swatch": "swatches/22bfe6.png"
+    },
+    {
+     "const": "#1E63E9",
+     "title": "Strong blue",
+     "x-solidcraft-swatch": "swatches/1e63e9.png"
+    },
+    {
+     "const": "#7A45E0",
+     "title": "Strong violet",
+     "x-solidcraft-swatch": "swatches/7a45e0.png"
+    },
+    {
+     "const": "#EC5FA8",
+     "title": "Strong pink",
+     "x-solidcraft-swatch": "swatches/ec5fa8.png"
+    },
+    {
+     "const": "#F3A6A4",
+     "title": "Pastel red",
+     "x-solidcraft-swatch": "swatches/f3a6a4.png"
+    },
+    {
+     "const": "#FDCB8C",
+     "title": "Pastel orange",
+     "x-solidcraft-swatch": "swatches/fdcb8c.png"
+    },
+    {
+     "const": "#FEEDA4",
+     "title": "Pastel yellow",
+     "x-solidcraft-swatch": "swatches/feeda4.png"
+    },
+    {
+     "const": "#D2E8A7",
+     "title": "Pastel lime",
+     "x-solidcraft-swatch": "swatches/d2e8a7.png"
+    },
+    {
+     "const": "#A1D3AB",
+     "title": "Pastel green",
+     "x-solidcraft-swatch": "swatches/a1d3ab.png"
+    },
+    {
+     "const": "#8CD8D3",
+     "title": "Pastel teal",
+     "x-solidcraft-swatch": "swatches/8cd8d3.png"
+    },
+    {
+     "const": "#9CE2F4",
+     "title": "Pastel cyan",
+     "x-solidcraft-swatch": "swatches/9ce2f4.png"
+    },
+    {
+     "const": "#9AB9F5",
+     "title": "Pastel blue",
+     "x-solidcraft-swatch": "swatches/9ab9f5.png"
+    },
+    {
+     "const": "#C3ABF1",
+     "title": "Pastel violet",
+     "x-solidcraft-swatch": "swatches/c3abf1.png"
+    },
+    {
+     "const": "#F6B7D8",
+     "title": "Pastel pink",
+     "x-solidcraft-swatch": "swatches/f6b7d8.png"
+    },
+    {
+     "const": "#721C1A",
+     "title": "Deep red",
+     "x-solidcraft-swatch": "swatches/721c1a.png"
+    },
+    {
+     "const": "#7E4600",
+     "title": "Deep orange",
+     "x-solidcraft-swatch": "swatches/7e4600.png"
+    },
+    {
+     "const": "#7E6C1A",
+     "title": "Deep yellow",
+     "x-solidcraft-swatch": "swatches/7e6c1a.png"
+    },
+    {
+     "const": "#4E661E",
+     "title": "Deep lime",
+     "x-solidcraft-swatch": "swatches/4e661e.png"
+    },
+    {
+     "const": "#174F22",
+     "title": "Deep green",
+     "x-solidcraft-swatch": "swatches/174f22.png"
+    },
+    {
+     "const": "#00544E",
+     "title": "Deep teal",
+     "x-solidcraft-swatch": "swatches/00544e.png"
+    },
+    {
+     "const": "#116073",
+     "title": "Deep cyan",
+     "x-solidcraft-swatch": "swatches/116073.png"
+    },
+    {
+     "const": "#0F3274",
+     "title": "Deep blue",
+     "x-solidcraft-swatch": "swatches/0f3274.png"
+    },
+    {
+     "const": "#3D2270",
+     "title": "Deep violet",
+     "x-solidcraft-swatch": "swatches/3d2270.png"
+    },
+    {
+     "const": "#763054",
+     "title": "Deep pink",
+     "x-solidcraft-swatch": "swatches/763054.png"
+    },
+    {
+     "const": "#FFFFFF",
+     "title": "White",
+     "x-solidcraft-swatch": "swatches/ffffff.png"
+    },
+    {
+     "const": "#C4C8CC",
+     "title": "Light gray",
+     "x-solidcraft-swatch": "swatches/c4c8cc.png"
+    },
+    {
+     "const": "#808488",
+     "title": "Gray",
+     "x-solidcraft-swatch": "swatches/808488.png"
+    },
+    {
+     "const": "#141618",
+     "title": "Black",
+     "x-solidcraft-swatch": "swatches/141618.png"
+    },
+    {
+     "const": "custom",
+     "title": "Custom color",
+     "x-solidcraft-swatch": "swatches/custom.png"
+    }
+   ]
+  }
+ },
+ "runtime": {
+  "module": "deviation-check.wasm",
+  "commands": [
+   "file.save_mesh",
+   "pointcloud.insert",
+   "pointcloud.list",
+   "pointcloud.delete",
+   "browser.visibility"
+  ],
+  "entries": [
+   {
+    "name": "measure",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Surface Deviation",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Measure",
+     "required": [
+      "reference",
+      "test",
+      "folder"
+     ],
+     "properties": {
+      "reference": {
+       "type": "array",
+       "title": "Reference",
+       "description": "What the part should match, such as a scan",
+       "minItems": 1,
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
+      },
+      "test": {
+       "type": "array",
+       "title": "Test item",
+       "description": "What you want to check, such as your model",
+       "minItems": 1,
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
+      },
+      "color_on": {
+       "type": "string",
+       "title": "Color the",
+       "default": "reference",
+       "oneOf": [
+        {
+         "const": "reference",
+         "title": "Reference"
+        },
+        {
+         "const": "test",
+         "title": "Test item"
+        }
+       ]
+      },
+      "folder": {
+       "type": "string",
+       "title": "Results folder",
+       "description": "The folder you approved when installing the plugin",
+       "format": "directory",
+       "x-solidcraft-grant": "read"
+      },
+      "upper": {
+       "type": "number",
+       "title": "Upper limit",
+       "default": 1.25,
+       "description": "Where the upper limit color is reached",
+       "unit": "mm",
+       "x-solidcraft-section": "Ranges"
+      },
+      "tolerance": {
+       "type": "number",
+       "title": "Tolerance",
+       "default": 0.25,
+       "description": "Anything this close counts as on target",
+       "unit": "mm",
+       "minimum": 0
+      },
+      "lower": {
+       "type": "number",
+       "title": "Lower limit",
+       "default": -1.25,
+       "description": "Where the lower limit color is reached",
+       "unit": "mm"
+      },
+      "past_top": {
+       "$ref": "#/$defs/color",
+       "title": "Above upper limit",
+       "default": "#731932",
+       "description": "Further out than the upper limit",
+       "x-solidcraft-section": "Colors",
+       "x-solidcraft-section-open": true
+      },
+      "past_top_custom": {
+       "type": "string",
+       "title": "Above upper limit code",
+       "default": "#731932",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_top",
+        "eq": "custom"
+       }
+      },
+      "top": {
+       "$ref": "#/$defs/color",
+       "title": "At upper limit",
+       "default": "#F0555F",
+       "description": "The colors blend from here down to On target"
+      },
+      "top_custom": {
+       "type": "string",
+       "title": "At upper limit code",
+       "default": "#F0555F",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "top",
+        "eq": "custom"
+       }
+      },
+      "middle": {
+       "$ref": "#/$defs/color",
+       "title": "On target",
+       "default": "#55C864",
+       "description": "Within tolerance"
+      },
+      "middle_custom": {
+       "type": "string",
+       "title": "On target code",
+       "default": "#55C864",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "middle",
+        "eq": "custom"
+       }
+      },
+      "bottom": {
+       "$ref": "#/$defs/color",
+       "title": "At lower limit",
+       "default": "#5082F5",
+       "description": "The colors blend from here up to On target"
+      },
+      "bottom_custom": {
+       "type": "string",
+       "title": "At lower limit code",
+       "default": "#5082F5",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "bottom",
+        "eq": "custom"
+       }
+      },
+      "past_bottom": {
+       "$ref": "#/$defs/color",
+       "title": "Below lower limit",
+       "default": "#1C2073",
+       "description": "Further out than the lower limit"
+      },
+      "past_bottom_custom": {
+       "type": "string",
+       "title": "Below lower limit code",
+       "default": "#1C2073",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_bottom",
+        "eq": "custom"
+       }
+      },
+      "no_data": {
+       "$ref": "#/$defs/color",
+       "title": "No reference data",
+       "default": "#FF00AA",
+       "description": "Used when the test item is colored"
+      },
+      "no_data_custom": {
+       "type": "string",
+       "title": "No reference data code",
+       "default": "#FF00AA",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "no_data",
+        "eq": "custom"
+       }
+      }
+     }
+    },
+    "job": true,
+    "dialog_hook": true,
+    "slots": [
+     {
+      "kind": "ribbon",
+      "name": "Inspect",
+      "label": "Surface Deviation",
+      "model_group": false
+     }
+    ]
+   },
+   {
+    "name": "show",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Ready. Show the map?",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Show map",
+     "required": [],
+     "properties": {
+      "hide_bodies": {
+       "type": "boolean",
+       "title": "Hide the two bodies",
+       "description": "So only the colored map shows. Unhide bodies in the results panel brings them back.",
+       "default": true
+      }
+     }
+    },
+    "job": true,
+    "slots": [
+     {
+      "kind": "ribbon",
+      "name": "Inspect",
+      "label": "Show Last Map",
+      "model_group": false
+     }
+    ]
+   },
+   {
+    "name": "start-colors",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Deviation Colors"
+    }
+   },
+   {
+    "name": "colors",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Deviation Colors",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Apply colors",
+     "required": [],
+     "properties": {
+      "upper": {
+       "type": "number",
+       "title": "Upper limit",
+       "default": 1.25,
+       "description": "Where the upper limit color is reached",
+       "unit": "mm",
+       "x-solidcraft-section": "Ranges"
+      },
+      "tolerance": {
+       "type": "number",
+       "title": "Tolerance",
+       "default": 0.25,
+       "description": "Anything this close counts as on target",
+       "unit": "mm",
+       "minimum": 0
+      },
+      "lower": {
+       "type": "number",
+       "title": "Lower limit",
+       "default": -1.25,
+       "description": "Where the lower limit color is reached",
+       "unit": "mm"
+      },
+      "past_top": {
+       "$ref": "#/$defs/color",
+       "title": "Above upper limit",
+       "default": "#731932",
+       "description": "Further out than the upper limit",
+       "x-solidcraft-section": "Colors",
+       "x-solidcraft-section-open": true
+      },
+      "past_top_custom": {
+       "type": "string",
+       "title": "Above upper limit code",
+       "default": "#731932",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_top",
+        "eq": "custom"
+       }
+      },
+      "top": {
+       "$ref": "#/$defs/color",
+       "title": "At upper limit",
+       "default": "#F0555F",
+       "description": "The colors blend from here down to On target"
+      },
+      "top_custom": {
+       "type": "string",
+       "title": "At upper limit code",
+       "default": "#F0555F",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "top",
+        "eq": "custom"
+       }
+      },
+      "middle": {
+       "$ref": "#/$defs/color",
+       "title": "On target",
+       "default": "#55C864",
+       "description": "Within tolerance"
+      },
+      "middle_custom": {
+       "type": "string",
+       "title": "On target code",
+       "default": "#55C864",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "middle",
+        "eq": "custom"
+       }
+      },
+      "bottom": {
+       "$ref": "#/$defs/color",
+       "title": "At lower limit",
+       "default": "#5082F5",
+       "description": "The colors blend from here up to On target"
+      },
+      "bottom_custom": {
+       "type": "string",
+       "title": "At lower limit code",
+       "default": "#5082F5",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "bottom",
+        "eq": "custom"
+       }
+      },
+      "past_bottom": {
+       "$ref": "#/$defs/color",
+       "title": "Below lower limit",
+       "default": "#1C2073",
+       "description": "Further out than the lower limit"
+      },
+      "past_bottom_custom": {
+       "type": "string",
+       "title": "Below lower limit code",
+       "default": "#1C2073",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_bottom",
+        "eq": "custom"
+       }
+      },
+      "no_data": {
+       "$ref": "#/$defs/color",
+       "title": "No reference data",
+       "default": "#FF00AA",
+       "description": "Used when the test item is colored"
+      },
+      "no_data_custom": {
+       "type": "string",
+       "title": "No reference data code",
+       "default": "#FF00AA",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "no_data",
+        "eq": "custom"
+       }
+      }
+     }
+    },
+    "job": true,
+    "dialog_hook": true,
+    "host_ui": false
+   },
+   {
+    "name": "clear",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Clear Deviation Map"
+    },
+    "job": true
+   },
+   {
+    "name": "unhide-bodies",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Unhide Bodies"
+    }
+   },
+   {
+    "name": "hide-bodies",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Hide Bodies"
+    }
+   },
+   {
+    "name": "measure-script",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Surface Deviation (script)",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Measure",
+     "required": [
+      "reference",
+      "test",
+      "folder"
+     ],
+     "properties": {
+      "reference": {
+       "type": "array",
+       "title": "Reference",
+       "description": "What the part should match, such as a scan",
+       "minItems": 1,
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
+      },
+      "test": {
+       "type": "array",
+       "title": "Test item",
+       "description": "What you want to check, such as your model",
+       "minItems": 1,
+       "x-solidcraft-selection": {
+        "version": 1,
+        "accept": [
+         "body"
+        ]
+       }
+      },
+      "color_on": {
+       "type": "string",
+       "title": "Color the",
+       "default": "reference",
+       "oneOf": [
+        {
+         "const": "reference",
+         "title": "Reference"
+        },
+        {
+         "const": "test",
+         "title": "Test item"
+        }
+       ]
+      },
+      "folder": {
+       "type": "string",
+       "title": "Results folder",
+       "description": "The folder you approved when installing the plugin",
+       "format": "directory",
+       "x-solidcraft-grant": "read"
+      },
+      "upper": {
+       "type": "number",
+       "title": "Upper limit",
+       "default": 1.25,
+       "description": "Where the upper limit color is reached",
+       "unit": "mm",
+       "x-solidcraft-section": "Ranges"
+      },
+      "tolerance": {
+       "type": "number",
+       "title": "Tolerance",
+       "default": 0.25,
+       "description": "Anything this close counts as on target",
+       "unit": "mm",
+       "minimum": 0
+      },
+      "lower": {
+       "type": "number",
+       "title": "Lower limit",
+       "default": -1.25,
+       "description": "Where the lower limit color is reached",
+       "unit": "mm"
+      },
+      "past_top": {
+       "$ref": "#/$defs/color",
+       "title": "Above upper limit",
+       "default": "#731932",
+       "description": "Further out than the upper limit",
+       "x-solidcraft-section": "Colors",
+       "x-solidcraft-section-open": true
+      },
+      "past_top_custom": {
+       "type": "string",
+       "title": "Above upper limit code",
+       "default": "#731932",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_top",
+        "eq": "custom"
+       }
+      },
+      "top": {
+       "$ref": "#/$defs/color",
+       "title": "At upper limit",
+       "default": "#F0555F",
+       "description": "The colors blend from here down to On target"
+      },
+      "top_custom": {
+       "type": "string",
+       "title": "At upper limit code",
+       "default": "#F0555F",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "top",
+        "eq": "custom"
+       }
+      },
+      "middle": {
+       "$ref": "#/$defs/color",
+       "title": "On target",
+       "default": "#55C864",
+       "description": "Within tolerance"
+      },
+      "middle_custom": {
+       "type": "string",
+       "title": "On target code",
+       "default": "#55C864",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "middle",
+        "eq": "custom"
+       }
+      },
+      "bottom": {
+       "$ref": "#/$defs/color",
+       "title": "At lower limit",
+       "default": "#5082F5",
+       "description": "The colors blend from here up to On target"
+      },
+      "bottom_custom": {
+       "type": "string",
+       "title": "At lower limit code",
+       "default": "#5082F5",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "bottom",
+        "eq": "custom"
+       }
+      },
+      "past_bottom": {
+       "$ref": "#/$defs/color",
+       "title": "Below lower limit",
+       "default": "#1C2073",
+       "description": "Further out than the lower limit"
+      },
+      "past_bottom_custom": {
+       "type": "string",
+       "title": "Below lower limit code",
+       "default": "#1C2073",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_bottom",
+        "eq": "custom"
+       }
+      },
+      "no_data": {
+       "$ref": "#/$defs/color",
+       "title": "No reference data",
+       "default": "#FF00AA",
+       "description": "Used when the test item is colored"
+      },
+      "no_data_custom": {
+       "type": "string",
+       "title": "No reference data code",
+       "default": "#FF00AA",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "no_data",
+        "eq": "custom"
+       }
+      }
+     }
+    },
+    "job": true,
+    "host_ui": false
+   },
+   {
+    "name": "colors-script",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "title": "Deviation Colors (script)",
+     "x-solidcraft-field-order": "declared",
+     "x-solidcraft-sections": "collapsible",
+     "x-solidcraft-submit-label": "Apply colors",
+     "required": [],
+     "properties": {
+      "upper": {
+       "type": "number",
+       "title": "Upper limit",
+       "default": 1.25,
+       "description": "Where the upper limit color is reached",
+       "unit": "mm",
+       "x-solidcraft-section": "Ranges"
+      },
+      "tolerance": {
+       "type": "number",
+       "title": "Tolerance",
+       "default": 0.25,
+       "description": "Anything this close counts as on target",
+       "unit": "mm",
+       "minimum": 0
+      },
+      "lower": {
+       "type": "number",
+       "title": "Lower limit",
+       "default": -1.25,
+       "description": "Where the lower limit color is reached",
+       "unit": "mm"
+      },
+      "past_top": {
+       "$ref": "#/$defs/color",
+       "title": "Above upper limit",
+       "default": "#731932",
+       "description": "Further out than the upper limit",
+       "x-solidcraft-section": "Colors",
+       "x-solidcraft-section-open": true
+      },
+      "past_top_custom": {
+       "type": "string",
+       "title": "Above upper limit code",
+       "default": "#731932",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_top",
+        "eq": "custom"
+       }
+      },
+      "top": {
+       "$ref": "#/$defs/color",
+       "title": "At upper limit",
+       "default": "#F0555F",
+       "description": "The colors blend from here down to On target"
+      },
+      "top_custom": {
+       "type": "string",
+       "title": "At upper limit code",
+       "default": "#F0555F",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "top",
+        "eq": "custom"
+       }
+      },
+      "middle": {
+       "$ref": "#/$defs/color",
+       "title": "On target",
+       "default": "#55C864",
+       "description": "Within tolerance"
+      },
+      "middle_custom": {
+       "type": "string",
+       "title": "On target code",
+       "default": "#55C864",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "middle",
+        "eq": "custom"
+       }
+      },
+      "bottom": {
+       "$ref": "#/$defs/color",
+       "title": "At lower limit",
+       "default": "#5082F5",
+       "description": "The colors blend from here up to On target"
+      },
+      "bottom_custom": {
+       "type": "string",
+       "title": "At lower limit code",
+       "default": "#5082F5",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "bottom",
+        "eq": "custom"
+       }
+      },
+      "past_bottom": {
+       "$ref": "#/$defs/color",
+       "title": "Below lower limit",
+       "default": "#1C2073",
+       "description": "Further out than the lower limit"
+      },
+      "past_bottom_custom": {
+       "type": "string",
+       "title": "Below lower limit code",
+       "default": "#1C2073",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "past_bottom",
+        "eq": "custom"
+       }
+      },
+      "no_data": {
+       "$ref": "#/$defs/color",
+       "title": "No reference data",
+       "default": "#FF00AA",
+       "description": "Used when the test item is colored"
+      },
+      "no_data_custom": {
+       "type": "string",
+       "title": "No reference data code",
+       "default": "#FF00AA",
+       "description": "Six hex digits, for example #55C864",
+       "x-solidcraft-visible-when": {
+        "field": "no_data",
+        "eq": "custom"
+       }
+      }
+     }
+    },
+    "job": true,
+    "host_ui": false
+   }
+  ],
+  "ui": {
+   "ui_version": 1,
+   "workspaces": [],
+   "panels": [
+    {
+     "id": "deviation",
+     "title": "Deviation Results",
+     "zones": [
+      "right",
+      "left",
+      "bottom"
+     ],
+     "initially_visible": false,
+     "default_height": 720,
+     "layout": {
+      "root": 0,
+      "nodes": [
+       {
+        "widget": {
+         "group": [
+          1,
+          2,
+          3
+         ]
+        }
+       },
+       {
+        "widget": {
+         "toolbar": [
+          {
+           "label": "Unhide bodies",
+           "icon": null,
+           "entry": "unhide-bodies"
+          },
+          {
+           "label": "Hide bodies",
+           "icon": null,
+           "entry": "hide-bodies"
+          }
+         ]
+        }
+       },
+       {
+        "widget": {
+         "toolbar": [
+          {
+           "label": "Colors…",
+           "icon": null,
+           "entry": "start-colors"
+          },
+          {
+           "label": "Clear map, unhide bodies",
+           "icon": null,
+           "entry": "clear"
+          }
+         ]
+        }
+       },
+       {
+        "widget": {
+         "table": {
+          "bind": "/results",
+          "row_id": "id",
+          "columns": [
+           {
+            "key": "item",
+            "label": "Result",
+            "unit": null
+           },
+           {
+            "key": "value",
+            "label": "Value",
+            "unit": null
+           }
+          ],
+          "select": "none",
+          "on_select": null,
+          "on_edit": null
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "permissions": {
+   "command_groups": [
+    "file"
+   ],
+   "files": [
+    {
+     "name": "results",
+     "read": true,
+     "write": true
+    }
+   ]
+  },
+  "limits": {
+   "fuel": 2000000000000,
+   "memory_mib": 3072,
+   "deadline_ms": 30000,
+   "stack_kib": 1024
+  }
+ }
+}
