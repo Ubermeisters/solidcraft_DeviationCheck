@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "deviation-check",
+  "name": "Surface Deviation Check",
+  "kind": "plugin",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.70.0",
+  "summary": "Color a 3D scan or a CAD model by how far the two are apart, with your own tolerance, limits and colors.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": ["scan", "deviation", "inspection", "mesh", "tolerance", "color-map", "reverse-engineering"],
+  "permissions": ["files:read", "files:write", "commands:file", "commands:browser", "commands:pointcloud"],
+  "files": [
+    { "asset": "deviation-check.zip", "role": "package" },
+    { "path": "docs/images/tutorial-map.png", "role": "image" },
+    { "path": "docs/images/map-scan.png", "role": "image" },
+    { "path": "docs/images/map-model.png", "role": "image" },
+    { "path": "docs/images/scan.png", "role": "image" },
+    { "path": "docs/images/model.png", "role": "image" },
+    { "path": "docs/images/tutorial-pick.png", "role": "image" },
+    { "path": "docs/images/tutorial-colors.png", "role": "image" }
+  ]
+}
