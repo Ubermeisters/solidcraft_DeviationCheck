@@ -10,7 +10,7 @@ New here? Follow the [step-by-step tutorial](docs/TUTORIAL.md).
 
 | | |
 |---|---|
-| **SolidCraft** | 0.70.0 or newer, desktop app. Built and tested on 0.70.0 |
+| **SolidCraft** | 0.70.0 or newer, desktop app. Tested on 0.70.0 and 0.71.0 |
 | **Windows** | Tested on Windows 10 |
 | **macOS and Linux** | Not tested |
 | **SolidCraft in the browser** | Not supported |
